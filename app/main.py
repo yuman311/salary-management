@@ -64,7 +64,7 @@ def update_employee(
     if not db_employee:
         raise HTTPException(status_code=404, detail="Employee not found")
 
-    update_data = employee_update.dict(exclude_unset=True)
+    update_data = employee_update.model_dump(exclude_unset=True)
     for field, value in update_data.items():
         setattr(db_employee, field, value)
 
